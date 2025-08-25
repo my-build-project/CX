@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación: Proyecto Cx - Comfamiliar Risaralda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- 
+    Color Palette Used: "Vibrant & Energetic" on a dark theme.
+    - Primary Accent: #22d3ee (Cyan-400)
+    - Dark Text/BG: #0f172a (Slate-900)
+    - Callout Accent: #fb7185 (Rose-400)
+    - Highlight: #facc15 (Yellow-400)
+    - White: #FFFFFF
+    
+    Narrative & Structure Plan (10-Point Framework):
+    1. Hero Section: Full-screen intro.
+    2. Roadmap Section: An interactive grid of the 10 key points for navigation.
+    3. Content Sections: Each of the 10 points is a dedicated section with animations.
+    4. Thank You Section: Final closing slide.
+
+    Visualization Choices & Justification (NO SVG, NO MERMAID JS):
+    - All visuals are pure HTML/CSS with Tailwind or rendered on a <canvas> element by Chart.js.
+    - Gantt chart is implemented using a responsive HTML/CSS grid with interactive inputs.
+    - Animations are handled via Intersection Observer API and CSS classes for a modern feel.
+
+    Confirmation: NEITHER Mermaid JS NOR SVG were used in this file.
+    -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+        .section-content {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 8rem 2rem;
+            border-bottom: 1px solid #1e293b;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link.active {
+            color: #22d3ee;
+            border-bottom-color: #22d3ee;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 150px;
+            height: 150px;
+            margin: 0 auto;
+        }
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Custom styles for date input */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-200">
+
+    <nav id="main-nav" class="fixed top-0 left-0 right-0 bg-slate-900/80 backdrop-blur-sm border-b border-slate-700/50 p-3 z-50 hidden md:block">
+        <div class="container mx-auto flex justify-center items-center gap-x-4 text-xs font-semibold">
+            <a href="#strategy" class="nav-link px-2 py-1" data-target="strategy">1. Estrategia</a>
+            <a href="#leadership" class="nav-link px-2 py-1" data-target="leadership">2. Involucramiento</a>
+            <a href="#awareness" class="nav-link px-2 py-1" data-target="awareness">3. Sensibilización</a>
+            <a href="#methodology" class="nav-link px-2 py-1" data-target="methodology">4. Metodología</a>
+            <a href="#listening" class="nav-link px-2 py-1" data-target="listening">5. Escucha</a>
+            <a href="#metrics" class="nav-link px-2 py-1" data-target="metrics">6. Métricas</a>
+            <a href="#analytics" class="nav-link px-2 py-1" data-target="analytics">7. Analítica</a>
+            <a href="#communication" class="nav-link px-2 py-1" data-target="communication">8. Comunicación</a>
+            <a href="#culture" class="nav-link px-2 py-1" data-target="culture">9. Cultura</a>
+            <a href="#timeline" class="nav-link px-2 py-1" data-target="timeline">10. Cronograma</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="section-content">
+            <div class="relative z-10 max-w-5xl w-full text-center text-white space-y-8">
+                <header>
+                    <p class="text-2xl font-semibold tracking-wider opacity-90 mb-4">Comfamiliar Risaralda</p>
+                    <h1 class="text-5xl md:text-7xl font-extrabold">Proyecto Customer Experience</h1>
+                    <p class="mt-4 text-3xl md:text-4xl font-light opacity-90">Retomando la Ruta</p>
+                </header>
+                <blockquote class="text-2xl italic opacity-80 max-w-2xl mx-auto">
+                    "La pasión por el cliente es contagiosa, contagiemos a todos."
+                </blockquote>
+                <div class="border-t border-white/30 pt-6 mt-8">
+                    <p class="text-lg">A cargo de: <span class="font-bold">Transformación Empresarial Digital</span> | Vector Organización y Cultura</p>
+                    <p class="text-lg font-semibold mt-1">Jueves, 10 de julio</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-content">
+            <div class="max-w-5xl w-full text-center fade-in-section">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-10">Roadmap del Proyecto</h2>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                    <a href="#strategy" class="glass-card p-4 rounded-xl hover:bg-slate-700/80 transition-colors"><p class="font-bold text-cyan-400">1. Estrategia</p></a>
+                    <a href="#leadership" class="glass-card p-4 rounded-xl hover:bg-slate-700/80 transition-colors"><p class="font-bold text-cyan-400">2. Involucramiento</p></a>
+                    <a href="#awareness" class="glass-card p-4 rounded-xl hover:bg-slate-700/80 transition-colors"><p class="font-bold text-cyan-400">3. Sensibilización</p></a>
+                    <a href="#methodology" class="glass-card p-4 rounded-xl hover:bg-slate-700/80 transition-colors"><p class="font-bold text-cyan-400">4. Metodología</p></a>
+                    <a href="#listening" class="glass-card p-4 rounded-xl hover:bg-slate-700/80 transition-colors"><p class="font-bold text-cyan-400">5. Escucha</p></a>
+                    <a href="#metrics" class="glass-card p-4 rounded-xl hover:bg-slate-700/80 transition-colors"><p class="font-bold text-cyan-400">6. Métricas</p></a>
+                    <a href="#analytics" class="glass-card p-4 rounded-xl hover:bg-slate-700/80 transition-colors"><p class="font-bold text-cyan-400">7. Analítica</p></a>
+                    <a href="#communication" class="glass-card p-4 rounded-xl hover:bg-slate-700/80 transition-colors"><p class="font-bold text-cyan-400">8. Comunicación</p></a>
+                    <a href="#culture" class="glass-card p-4 rounded-xl hover:bg-slate-700/80 transition-colors"><p class="font-bold text-cyan-400">9. Cultura y Equipo</p></a>
+                    <a href="#timeline" class="glass-card p-4 rounded-xl hover:bg-slate-700/80 transition-colors"><p class="font-bold text-cyan-400">10. Cronograma</p></a>
+                </div>
+            </div>
+        </section>
+        
+        <section id="strategy" class="section-content">
+            <div class="max-w-5xl w-full text-center fade-in-section">
+                <h2 class="text-3xl font-bold text-white mb-2">1. Declarar la Estrategia</h2>
+                <p class="text-lg text-slate-400 mb-6">Definir el "porqué" y el "para qué" de nuestra iniciativa de Experiencia de Cliente.</p>
+                <div class="glass-card p-8 rounded-2xl space-y-4 text-left">
+                    <p>La etapa diagnóstica del proceso de <strong>Aportes y Subsidio</strong> tiene como propósito comprender y mapear el viaje del cliente, identificando necesidades, expectativas, percepciones y momentos clave de la experiencia de afiliados y empresas.</p>
+                    <p>Asimismo, se busca evaluar la eficiencia de los sistemas, procesos, tiempos, integración tecnológica y uso de recursos, con el fin de identificar brechas y oportunidades de mejora.</p>
+                    <p class="font-semibold text-cyan-400">Este diagnóstico es fundamental para garantizar el cumplimiento normativo, fortalecer la confianza de los usuarios y sentar las bases de iniciativas de innovación y transformación digital que ofrezcan una experiencia superior.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="leadership" class="section-content">
+             <div class="max-w-5xl w-full text-center fade-in-section">
+                <h2 class="text-3xl font-bold text-white mb-2">2. Involucramiento del Equipo Directivo</h2>
+                <p class="text-lg text-slate-400 mb-6">El éxito de la estrategia de CX depende del compromiso visible y sostenido de nuestros líderes.</p>
+                <div class="grid md:grid-cols-2 gap-6 text-left">
+                    <div class="glass-card p-6 rounded-2xl">
+                        <h3 class="font-bold text-xl text-cyan-400 mb-2">¿Por qué es crucial?</h3>
+                        <ul class="list-disc list-inside space-y-2 text-sm">
+                            <li>Asigna los recursos necesarios (tiempo, equipo, presupuesto).</li>
+                            <li>Elimina barreras y silos organizacionales.</li>
+                            <li>Comunica la importancia estratégica del proyecto a toda la empresa.</li>
+                            <li>Modela una cultura centrada en el cliente desde el ejemplo.</li>
+                        </ul>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl">
+                        <h3 class="font-bold text-xl text-cyan-400 mb-2">¿Qué se espera?</h3>
+                         <ul class="list-disc list-inside space-y-2 text-sm">
+                            <li>Participación activa en las reuniones de avance (Sprint Reviews).</li>
+                            <li>Apoyo en la toma de decisiones estratégicas.</li>
+                            <li>Ser embajadores del proyecto, promoviendo su valor.</li>
+                            <li>Facilitar la colaboración entre las áreas transversales.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="awareness" class="section-content">
+            <div class="max-w-5xl w-full text-center fade-in-section">
+                <h2 class="text-3xl font-bold text-white mb-2">3. Sensibilización a toda la Organización</h2>
+                <p class="text-lg text-slate-400 mb-6">La Experiencia del Cliente es responsabilidad de todos, no solo de un área.</p>
+                 <div class="glass-card p-8 rounded-2xl space-y-4">
+                    <h3 class="font-bold text-xl text-cyan-400">Nuestro Plan de Socialización</h3>
+                    <p class="text-left">Para asegurar que toda la organización comprenda y se apropie de esta iniciativa, implementaremos:</p>
+                    <ul class="list-disc list-inside text-left space-y-2">
+                        <li><span class="font-semibold text-yellow-400">Comunicaciones Internas:</span> Mensajes claros y periódicos sobre los avances y la importancia del proyecto.</li>
+                        <li><span class="font-semibold text-yellow-400">Talleres de Sensibilización:</span> Sesiones cortas para explicar qué es CX, por qué es importante y cómo el rol de cada colaborador impacta la experiencia final.</li>
+                        <li><span class="font-semibold text-yellow-400">Embajadores CX:</span> Identificar líderes en diferentes áreas que ayuden a difundir el mensaje y a impulsar el cambio desde adentro.</li>
+                    </ul>
+                 </div>
+            </div>
+        </section>
+
+        <section id="methodology" class="section-content">
+            <div class="max-w-5xl w-full fade-in-section">
+                <h2 class="text-3xl font-bold text-center text-white mb-2">4. Metodología 360°</h2>
+                <p class="text-center text-lg text-slate-400 mb-10 max-w-3xl mx-auto">
+                    Gestionaremos el proyecto bajo un marco de trabajo ágil **Scrum** para garantizar la entrega de valor continua y la adaptabilidad en cada fase.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="glass-card p-6 rounded-2xl">
+                        <h3 class="text-2xl font-bold text-cyan-400 flex items-center gap-4">🗺️ Customer Journey Map</h3>
+                        <p class="mt-3 text-base leading-relaxed">Mapearemos el viaje actual del cliente, identificando sus acciones, pensamientos y emociones para visualizar los momentos de verdad y los puntos de dolor.</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl">
+                        <h3 class="text-2xl font-bold text-cyan-400 flex items-center gap-4">🗣️ Voz del Cliente (VoC)</h3>
+                        <p class="mt-3 text-base leading-relaxed">Mediremos la lealtad y satisfacción con encuestas (NPS, CSAT, CES) y analizaremos datos existentes de PQRS para cuantificar el impacto de la experiencia.</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl">
+                        <h3 class="text-2xl font-bold text-cyan-400 flex items-center gap-4">👥 Voz del Empleado (VoE)</h3>
+                        <p class="mt-3 text-base leading-relaxed">Realizaremos focus groups con nuestros colaboradores para entender los obstáculos, procesos internos y oportunidades de mejora desde su perspectiva.</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl">
+                        <h3 class="text-2xl font-bold text-cyan-400 flex items-center gap-4">🏗️ Service Blueprint</h3>
+                        <p class="mt-3 text-base leading-relaxed">Conectaremos la experiencia visible del cliente con los procesos internos (backstage) para identificar fallas sistémicas que originan una mala experiencia.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="listening" class="section-content">
+            <div class="max-w-5xl w-full text-center fade-in-section">
+                <h2 class="text-3xl font-bold text-white mb-2">5. Escuchar la Voz del Cliente</h2>
+                <p class="text-lg text-slate-400 mb-6">Combinaremos diferentes fuentes para obtener una visión completa y profunda.</p>
+                <div class="grid md:grid-cols-3 gap-6 text-left">
+                    <div class="glass-card p-6 rounded-2xl">
+                        <h3 class="font-bold text-xl text-cyan-400 mb-2">Entrevistas</h3>
+                        <p class="text-sm">Conversaciones uno a uno para explorar en profundidad las motivaciones, frustraciones y necesidades no expresadas de nuestros clientes.</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl">
+                        <h3 class="font-bold text-xl text-cyan-400 mb-2">Focus Groups</h3>
+                        <p class="text-sm">Sesiones grupales para validar hallazgos, generar ideas y entender percepciones colectivas sobre la experiencia.</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl">
+                        <h3 class="font-bold text-xl text-cyan-400 mb-2">Encuestas VoC</h3>
+                        <p class="text-sm">Medición cuantitativa a través de métricas estandarizadas (NPS, CSAT, CES) para dimensionar la satisfacción y el esfuerzo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="metrics" class="section-content">
+            <div class="max-w-5xl w-full fade-in-section">
+                <h2 class="text-3xl font-bold text-center text-white mb-10">6. Métricas de Experiencia</h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 text-center">
+                    <div class="glass-card p-4 rounded-2xl flex flex-col items-center">
+                        <h4 class="font-bold text-white">NPS</h4>
+                        <p class="text-xs text-slate-400 mb-2">Lealtad</p>
+                        <div class="chart-container"><canvas id="kpi-nps-chart"></canvas></div>
+                        <p class="text-2xl font-extrabold text-cyan-400 mt-2">25</p>
+                    </div>
+                    <div class="glass-card p-4 rounded-2xl flex flex-col items-center">
+                        <h4 class="font-bold text-white">CSAT</h4>
+                        <p class="text-xs text-slate-400 mb-2">Satisfacción</p>
+                        <div class="chart-container"><canvas id="kpi-csat-chart"></canvas></div>
+                        <p class="text-2xl font-extrabold text-cyan-400 mt-2">75%</p>
+                    </div>
+                    <div class="glass-card p-4 rounded-2xl flex flex-col items-center">
+                        <h4 class="font-bold text-white">CES</h4>
+                        <p class="text-xs text-slate-400 mb-2">Esfuerzo</p>
+                        <div class="chart-container"><canvas id="kpi-ces-chart"></canvas></div>
+                         <p class="text-2xl font-extrabold text-rose-400 mt-2">4.8</p>
+                    </div>
+                    <div class="glass-card p-4 rounded-2xl flex flex-col items-center">
+                        <h4 class="font-bold text-white">Tasa Éxito</h4>
+                        <p class="text-xs text-slate-400 mb-2">Finalización</p>
+                        <div class="chart-container"><canvas id="kpi-completion-chart"></canvas></div>
+                         <p class="text-2xl font-extrabold text-cyan-400 mt-2">82%</p>
+                    </div>
+                     <div class="glass-card p-4 rounded-2xl flex flex-col items-center">
+                        <h4 class="font-bold text-white">Tasa Error</h4>
+                        <p class="text-xs text-slate-400 mb-2">Fricción</p>
+                        <div class="chart-container"><canvas id="kpi-error-chart"></canvas></div>
+                         <p class="text-2xl font-extrabold text-rose-400 mt-2">15%</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="analytics" class="section-content">
+             <div class="max-w-5xl w-full text-center fade-in-section">
+                <h2 class="text-3xl font-bold text-white mb-2">7. Analítica de Datos</h2>
+                <p class="text-lg text-slate-400 mb-6">Convertir los datos en insights accionables es el corazón del diagnóstico.</p>
+                 <div class="glass-card p-8 rounded-2xl space-y-4">
+                    <h3 class="font-bold text-xl text-cyan-400">De la Voz al Plan de Acción</h3>
+                    <p class="text-left">Nuestro proceso de análisis se centrará en consolidar todos los hallazgos cualitativos y cuantitativos para identificar patrones y causas raíz. La herramienta clave será la **Matriz de Oportunidades**, que nos permitirá priorizar las iniciativas de mejora según su **Impacto en el cliente** y el **Esfuerzo de implementación**, enfocándonos en los "Quick Wins" y proyectos estratégicos.</p>
+                 </div>
+            </div>
+        </section>
+
+        <section id="communication" class="section-content">
+            <div class="max-w-5xl w-full text-center fade-in-section">
+                <h2 class="text-3xl font-bold text-white mb-2">8. Comunicación de Resultados</h2>
+                <p class="text-lg text-slate-400 mb-6">Compartiremos los hallazgos de forma clara y transparente para impulsar la acción.</p>
+                <div class="glass-card p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-white mb-4">Entregables Clave</h3>
+                    <ul class="text-left space-y-2 text-slate-300">
+                        <li class="flex items-start gap-3"><span class="text-cyan-400 font-bold mt-1">✓</span><span><strong>Informe Ejecutivo</strong> con hallazgos y recomendaciones.</span></li>
+                        <li class="flex items-start gap-3"><span class="text-cyan-400 font-bold mt-1">✓</span><span><strong>CJM y Service Blueprint</strong> detallados y visuales.</span></li>
+                        <li class="flex items-start gap-3"><span class="text-cyan-400 font-bold mt-1">✓</span><span><strong>Matriz de Oportunidades</strong> priorizada (Quick Wins, etc.).</span></li>
+                        <li class="flex items-start gap-3"><span class="text-cyan-400 font-bold mt-1">✓</span><span><strong>Presentación de Resultados</strong> para stakeholders.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="culture" class="section-content">
+            <div class="max-w-5xl w-full text-center fade-in-section">
+                <h2 class="text-3xl font-bold text-white mb-6">9. Cultura y Equipo</h2>
+                <p class="text-lg text-slate-400 mb-6">Las personas son el motor para construir una cultura centrada en el cliente.</p>
+                <div class="glass-card p-8 rounded-2xl text-center">
+                     <h3 class="text-2xl font-bold text-white mb-6">🤝 El Equipo Impulsor</h3>
+                     <div class="space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-slate-400 text-sm tracking-wider uppercase">Sponsor o PO</h4>
+                            <div class="inline-block bg-sky-900/50 text-sky-300 font-bold py-2 px-4 rounded-lg mt-1">
+                                Karen Álzate M.
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-400 text-sm tracking-wider uppercase">Scrum Masters</h4>
+                            <div class="flex justify-center gap-4 mt-1">
+                                <div class="bg-teal-900/50 text-teal-300 font-bold py-2 px-4 rounded-lg">Carolina Manzo</div>
+                                <div class="bg-teal-900/50 text-teal-300 font-bold py-2 px-4 rounded-lg">Wilson Pareja</div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-400 text-sm tracking-wider uppercase">Developers</h4>
+                            <div class="flex justify-center flex-wrap gap-3 mt-1">
+                                <div class="bg-indigo-900/50 text-indigo-300 font-bold py-2 px-4 rounded-lg">Innovación</div>
+                                <div class="bg-indigo-900/50 text-indigo-300 font-bold py-2 px-4 rounded-lg">Atención al Usuario</div>
+                                <div class="bg-indigo-900/50 text-indigo-300 font-bold py-2 px-4 rounded-lg">Practicante 1</div>
+                                <div class="bg-indigo-900/50 text-indigo-300 font-bold py-2 px-4 rounded-lg">Practicante 2</div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-400 text-sm tracking-wider uppercase">Equipos Apoyo</h4>
+                            <div class="flex justify-center gap-4 mt-1">
+                                <div class="bg-slate-600/50 text-slate-300 font-bold py-2 px-4 rounded-lg">CEA</div>
+                                <div class="bg-slate-600/50 text-slate-300 font-bold py-2 px-4 rounded-lg">TED</div>
+                            </div>
+                        </div>
+                     </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="timeline" class="section-content">
+            <div class="max-w-7xl w-full fade-in-section">
+                <h2 class="text-3xl font-bold text-center text-white mb-8">10. Cronograma (16 Semanas)</h2>
+                <div id="gantt-chart-container" class="w-full overflow-x-auto glass-card p-6 rounded-2xl">
+                </div>
+            </div>
+        </section>
+
+        <section class="section-content">
+            <div class="relative z-10 max-w-5xl w-full text-center text-white">
+                <h2 class="text-6xl font-extrabold">¡Gracias!</h2>
+                <p class="mt-4 text-2xl opacity-90">¿Preguntas?</p>
+                <div class="mt-12">
+                    <a href="https://proyectos-ted-cultura.odoo.com/cx-comfamiliar" target="_blank" rel="noopener noreferrer" class="bg-yellow-400 text-slate-900 font-bold py-3 px-8 rounded-lg text-xl transition-transform hover:scale-105 inline-block">
+                        Ir al Proyecto
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.section-content[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.4
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const navLink = document.querySelector(`.nav-link[data-target="${entry.target.id}"]`);
+                    if (entry.isIntersecting) {
+                        entry.target.querySelector('.fade-in-section')?.classList.add('visible');
+                        if(navLink) {
+                            navLinks.forEach(link => link.classList.remove('active'));
+                            navLink.classList.add('active');
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                if(section.id) {
+                    observer.observe(section);
+                }
+            });
+
+            const mandatoryTooltipConfig = {
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                if (!item) return '';
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return label.join(' ');
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            };
+            
+            const createDoughnutChart = (elementId, data, colors) => {
+                const ctx = document.getElementById(elementId)?.getContext('2d');
+                if (!ctx) return;
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        datasets: [{
+                            data: data,
+                            backgroundColor: colors,
+                            borderColor: '#0f172a',
+                            borderWidth: 4,
+                            borderRadius: 5
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '70%',
+                        ...mandatoryTooltipConfig
+                    }
+                });
+            };
+
+            createDoughnutChart('kpi-nps-chart', [25, 75], ['#22d3ee', '#334155']);
+            createDoughnutChart('kpi-csat-chart', [75, 25], ['#22d3ee', '#334155']);
+            createDoughnutChart('kpi-ces-chart', [68, 32], ['#fb7185', '#334155']);
+            createDoughnutChart('kpi-completion-chart', [82, 18], ['#22d3ee', '#334155']);
+            createDoughnutChart('kpi-error-chart', [15, 85], ['#fb7185', '#334155']);
+
+            // --- GANTT CHART LOGIC ---
+            const projectStartDate = new Date('2025-08-25T00:00:00-05:00');
+            let ganttActivities = [
+                { name: "Kick-off y Alineación", start: 1, end: 2, progress: 10, color: 'bg-cyan-500 bg-opacity-70' },
+                { name: "Talleres de CJM y Blueprint", start: 2, end: 5, progress: 0, color: 'bg-cyan-500 bg-opacity-70' },
+                { name: "Entrevistas con Empleados y Clientes", start: 4, end: 9, progress: 0, color: 'bg-rose-400 bg-opacity-70' },
+                { name: "Lanzamiento de Encuestas VoC", start: 6, end: 11, progress: 0, color: 'bg-rose-400 bg-opacity-70' },
+                { name: "Análisis de Datos Operacionales (PQRS)", start: 8, end: 12, progress: 0, color: 'bg-yellow-400 bg-opacity-70' },
+                { name: "Consolidación de Hallazgos", start: 11, end: 14, progress: 0, color: 'bg-yellow-400 bg-opacity-70' },
+                { name: "Elaboración y Presentación del Informe", start: 14, end: 16, progress: 0, color: 'bg-slate-500 bg-opacity-70' }
+            ];
+
+            function renderGantt() {
+                const container = document.getElementById('gantt-chart-container');
+                if (!container) return;
+
+                let ganttHTML = `<div class="min-w-[1400px]">`;
+                
+                ganttHTML += `<div class="grid grid-cols-[250px_repeat(16,minmax(0,1fr))] gap-1 text-center text-xs font-semibold text-slate-400 mb-2 px-2">`;
+                ganttHTML += `<div class="text-left">Actividad</div>`;
+                for (let i = 1; i <= 16; i++) {
+                    ganttHTML += `<span>S${i}</span>`;
+                }
+                ganttHTML += `</div>`;
+
+                ganttHTML += `<div class="space-y-4">`;
+                ganttActivities.forEach((activity, index) => {
+                    const startDate = new Date(projectStartDate);
+                    startDate.setDate(startDate.getDate() + (activity.start - 1) * 7);
+                    const endDate = new Date(projectStartDate);
+                    endDate.setDate(endDate.getDate() + activity.end * 7 - 1);
+
+                    ganttHTML += `
+                        <div class="space-y-2">
+                            <div class="grid grid-cols-[250px_repeat(16,minmax(0,1fr))] gap-1 items-center h-10">
+                                <div class="text-sm font-semibold truncate px-2">${activity.name}</div>
+                                <div class="col-span-16 h-full bg-slate-800 bg-opacity-50 rounded-md relative">
+                                    <div class="absolute h-full ${activity.color} rounded-md" style="left: calc(${(activity.start - 1)}/16 * 100%); width: calc(${(activity.end - activity.start + 1)}/16 * 100%);" title="Semanas ${activity.start}-${activity.end}">
+                                        <div data-progress-bar="${index}" class="h-full bg-cyan-300 bg-opacity-50 rounded-md" style="width: ${activity.progress}%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-[250px_1fr] gap-4 items-center text-xs px-2">
+                                <div class="flex items-center gap-2">
+                                    <label for="progress-${index}">Progreso:</label>
+                                    <input type="range" id="progress-${index}" min="0" max="100" value="${activity.progress}" class="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer" oninput="updateActivityProgress(${index}, this.value)">
+                                    <span id="progress-label-${index}" class="font-mono w-10 text-right">${activity.progress}%</span>
+                                </div>
+                                <div class="flex items-center justify-end gap-4">
+                                    <label for="start-date-${index}">Inicio:</label>
+                                    <input type="date" id="start-date-${index}" value="${startDate.toISOString().split('T')[0]}" onchange="updateActivityDate(${index}, 'start', this.value)" class="bg-slate-700 bg-opacity-50 rounded-md p-1 border-none">
+                                    <label for="end-date-${index}">Fin:</label>
+                                    <input type="date" id="end-date-${index}" value="${endDate.toISOString().split('T')[0]}" onchange="updateActivityDate(${index}, 'end', this.value)" class="bg-slate-700 bg-opacity-50 rounded-md p-1 border-none">
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                ganttHTML += `</div></div>`;
+                container.innerHTML = ganttHTML;
+            }
+
+            window.updateActivityProgress = (index, value) => {
+                ganttActivities[index].progress = parseInt(value);
+                const bar = document.querySelector(`[data-progress-bar="${index}"]`);
+                const label = document.getElementById(`progress-label-${index}`);
+                if (bar) bar.style.width = `${value}%`;
+                if (label) label.textContent = `${value}%`;
+            }
+
+            window.updateActivityDate = (index, type, value) => {
+                const newDate = new Date(`${value}T00:00:00-05:00`);
+                const diffTime = Math.abs(newDate - projectStartDate);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                const newWeek = Math.floor(diffDays / 7) + 1;
+
+                if (type === 'start') {
+                    ganttActivities[index].start = newWeek;
+                } else {
+                    ganttActivities[index].end = newWeek;
+                }
+                renderGantt();
+            }
+
+            renderGantt();
+
+        });
+    </script>
+</body>
+</html>
